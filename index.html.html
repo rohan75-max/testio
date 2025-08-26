@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Attributes Explained</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #00b4db, #0083b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #00b4db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h2 i {
+            font-size: 1.5rem;
+        }
+        
+        .card p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        
+        .example {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 4px solid #00b4db;
+        }
+        
+        .attr-name {
+            color: #ff79c6;
+            font-weight: bold;
+        }
+        
+        .attr-value {
+            color: #50fa7b;
+        }
+        
+        .tag {
+            color: #ff5555;
+        }
+        
+        .interactive-demo {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .demo-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #00b4db;
+        }
+        
+        .demo-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .demo-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            min-width: 250px;
+            text-align: center;
+        }
+        
+        .demo-box h3 {
+            margin-bottom: 15px;
+            color: #00b4db;
+        }
+        
+        .attr-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .attr-table th, .attr-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .attr-table th {
+            background: rgba(0, 180, 219, 0.3);
+            font-size: 1.1rem;
+        }
+        
+        .attr-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .demo-container {
+                flex-direction: column;
+            }
+        }
+        
+        .highlight {
+            color: #ffb86c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-code"></i> HTML Attributes</h1>
+            <p class="subtitle">Learn how to use HTML attributes to enhance your web elements with additional functionality and styling.</p>
+        </header>
+        
+        <div class="card-grid">
+            <div class="card">
+                <h2><i class="fas fa-info-circle"></i> What are Attributes?</h2>
+                <p>HTML attributes provide additional information about HTML elements. They are always specified in the opening tag and usually come in name/value pairs like <span class="highlight">name="value"</span>.</p>
+                <div class="example">
+                    <span class="tag">&lt;a</span> <span class="attr-name">href</span>=<span class="attr-value">"https://example.com"</span> <span class="attr-name">target</span>=<span class="attr-value">"_blank"</span><span class="tag">&gt;</span>Visit Example<span class="tag">&lt;/a&gt;</span>
+                </div>
+                <p>In this example, <span class="highlight">href</span> and <span class="highlight">target</span> are attributes that define the link's destination and open behavior.</p>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-universal-access"></i> Core Attributes</h2>
+                <p>These attributes can be used with most HTML elements:</p>
+                <ul>
+                    <li><span class="highlight">id</span> - Specifies a unique id for an element</li>
+                    <li><span class="highlight">class</span> - Specifies one or more class names for an element</li>
+                    <li><span class="highlight">style</span> - Specifies inline CSS styles for an element</li>
+                    <li><span class="highlight">title</span> - Specifies extra information about an element (shown as tooltip)</li>
+                </ul>
+                <div class="example">
+                    <span class="tag">&lt;p</span> <span class="attr-name">id</span>=<span class="attr-value">"intro"</span> <span class="attr-name">class</span>=<span class="attr-value">"text highlight"</span> <span class="attr-name">title</span>=<span class="attr-value">"Introduction paragraph"</span><span class="tag">&gt;</span>This is a paragraph<span class="tag">&lt;/p&gt;</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-link"></i> Linking Attributes</h2>
+                <p>These attributes are used with hyperlinks and media:</p>
+                <ul>
+                    <li><span class="highlight">href</span> - Specifies the URL of the page the link goes to</li>
+                    <li><span class="highlight">src</span> - Specifies the path to the image or media file</li>
+                    <li><span class="highlight">alt</span> - Specifies an alternate text for images</li>
+                </ul>
+                <div class="example">
+                    <span class="tag">&lt;img</span> <span class="attr-name">src</span>=<span class="attr-value">"image.jpg"</span> <span class="attr-name">alt</span>=<span class="attr-value">"A beautiful landscape"</span><span class="tag">&gt;</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-edit"></i> Form Attributes</h2>
+                <p>These attributes are commonly used in form elements:</p>
+                <ul>
+                    <li><span class="highlight">type</span> - Specifies the input type (text, password, submit, etc.)</li>
+                    <li><span class="highlight">name</span> - Specifies the name of an input element</li>
+                    <li><span class="highlight">value</span> - Specifies the value of an input element</li>
+                    <li><span class="highlight">placeholder</span> - Specifies a short hint that describes the expected value</li>
+                </ul>
+                <div class="example">
+                    <span class="tag">&lt;input</span> <span class="attr-name">type</span>=<span class="attr-value">"text"</span> <span class="attr-name">name</span>=<span class="attr-value">"username"</span> <span class="attr-name">placeholder</span>=<span class="attr-value">"Enter your username"</span><span class="tag">&gt;</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="interactive-demo">
+            <h2 class="demo-title">Interactive Attribute Demo</h2>
+            <p>See how different attributes affect this element:</p>
+            
+            <div class="demo-container">
+                <div class="demo-box">
+                    <h3>Try These Attributes</h3>
+                    <div class="example" id="codeDemo">
+                        <span class="tag">&lt;div</span> <span class="attr-name">id</span>=<span class="attr-value">"demoElement"</span> <span class="attr-name">class</span>=<span class="attr-value">"demo"</span> <span class="attr-name">title</span>=<span class="attr-value">"Demo Element"</span> <span class="attr-name">style</span>=<span class="attr-value">"color: #fff; padding: 10px;"</span><span class="tag">&gt;</span>Hello, World!<span class="tag">&lt;/div&gt;</span>
+                    </div>
+                </div>
+                
+                <div class="demo-box">
+                    <h3>Live Preview</h3>
+                    <div id="demoElement" class="demo" title="Demo Element" style="color: #fff; padding: 10px; background: rgba(0, 0, 0, 0.2); border-radius: 5px; min-height: 100px; display: flex; align-items: center; justify-content: center;">
+                        Hello, World!
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 style="text-align: center; margin: 40px 0 20px; font-size: 2rem; color: #00b4db;">Common HTML Attributes Reference</h2>
+        
+        <table class="attr-table">
+            <thead>
+                <tr>
+                    <th>Attribute</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>Specifies a unique id for an element</td>
+                    <td><span class="tag">&lt;div id="header"&gt;</span></td>
+                </tr>
+                <tr>
+                    <td>class</td>
+                    <td>Specifies one or more class names for an element</td>
+                    <td><span class="tag">&lt;p class="important"&gt;</span></td>
+                </tr>
+                <tr>
+                    <td>style</td>
+                    <td>Specifies inline CSS styles for an element</td>
+                    <td><span class="tag">&lt;h1 style="color:blue;"&gt;</span></td>
+                </tr>
+                <tr>
+                    <td>src</td>
+                    <td>Specifies the source URL for media elements</td>
+                    <td><span class="tag">&lt;img src="image.jpg"&gt;</span></td>
+                </tr>
+                <tr>
+                    <td>href</td>
+                    <td>Specifies the URL for linked resources</td>
+                    <td><span class="tag">&lt;a href="page.html"&gt;</span></td>
+                </tr>
+                <tr>
+                    <td>alt</td>
+                    <td>Specifies alternative text for images</td>
+                    <td><span class="tag">&lt;img src="img.jpg" alt="Description"&gt;</span></td>
+                </tr>
+                <tr>
+                    <td>title</td>
+                    <td>Specifies extra information about an element</td>
+                    <td><span class="tag">&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;</span></td>
+                </tr>
+                <tr>
+                    <td>width/height</td>
+                    <td>Specifies the width/height of an element</td>
+                    <td><span class="tag">&lt;img src="img.jpg" width="500" height="600"&gt;</span></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <footer>
+            <p>Created with ❤️ for web developers | HTML Attributes Guide</p>
+            <p>Practice using attributes to make your HTML more powerful and expressive!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple interactive functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const demoElement = document.getElementById('demoElement');
+            
+            // Change style on click for demonstration
+            demoElement.addEventListener('click', function() {
+                this.style.backgroundColor = this.style.backgroundColor === 'rgb(255, 105, 97)' ? 
+                                            'rgba(0, 0, 0, 0.2)' : 
+                                            'rgb(255, 105, 97)';
+                this.style.color = this.style.color === 'rgb(255, 255, 255)' ? 
+                                 '#ffb86c' : 
+                                 '#fff';
+            });
+            
+            // Add hover effect for table rows
+            const tableRows = document.querySelectorAll('.attr-table tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = 'rgba(0, 180, 219, 0.1)';
+                });
+                
+                row.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
